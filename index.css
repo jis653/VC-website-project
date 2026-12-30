@@ -1,0 +1,126 @@
+:root {
+  --saffron: #FF9933;
+  --white: #FFFFFF;
+  --green: #138808;
+  --text-dark: #0F172A;
+  --text-muted: #334155;
+  --accent-navy: #0B3D91;
+  --monument-wash: rgba(51, 48, 60, 0.32);
+  --band-height: clamp(140px, 24vh, 260px);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+  font-family: "Noto Sans", "Segoe UI", system-ui, sans-serif;
+  color: var(--text-dark);
+  background: linear-gradient(90deg, var(--saffron) 0%, var(--white) 50%, var(--green) 100%);
+  transition: opacity 0.35s ease;
+}
+body.is-leaving { opacity: 0; }
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 2.5rem);
+}
+h1 { font-size: clamp(1.75rem, 3.5vw, 2.75rem); font-weight: 800; line-height: 1.15; color: var(--accent-navy); }
+.brand p { margin-top: 0.25rem; font-size: clamp(1rem, 1.6vw, 1.25rem); font-weight: 400; }
+
+.logo-frame {
+  position: relative;
+  flex: none;
+  width: clamp(80px, 9vw, 100px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: var(--white);
+  border: 2px solid var(--accent-navy);
+  border-radius: 50%;
+  overflow: hidden;
+}
+.gov-logo { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); object-fit: contain; }
+.logo-fallback { font-size: 0.8rem; color: var(--text-muted); }
+.gov-logo.is-missing { opacity: 0; }
+.gov-logo:not(.is-missing) + .logo-fallback { visibility: hidden; }
+
+.hero { flex: 1; display: grid; place-items: center; padding: 1.5rem; }
+.description {
+  max-width: 40rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  text-align: center;
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  line-height: 1.7;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--white);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+  backdrop-filter: blur(10px);
+}
+
+.actions { display: flex; justify-content: center; padding: 1rem 1rem calc(var(--band-height) + 0.75rem); }
+.enter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 3rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  color: var(--white);
+  background: var(--accent-navy);
+  border: 2px solid var(--white);
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(11, 61, 145, 0.35);
+}
+.arrow { transition: transform 0.25s ease; }
+.enter-btn:hover .arrow, .enter-btn:focus-visible .arrow { transform: translateX(8px); }
+.enter-btn:focus-visible { outline: 3px solid var(--text-dark); outline-offset: 4px; }
+
+.monuments {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--band-height);
+  z-index: -1;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.monuments-wash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
+  opacity: 0.3;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%);
+  mask-image: linear-gradient(to bottom, transparent, #000 30%);
+}
+.monuments-wash.is-missing { display: none; }
+.monuments.has-art::before { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  body, .arrow { transition: none; }
+}
+
+/* CSS fallback skyline, used until the painted artwork is added */
+.monuments::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  --skyline: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='240' viewBox='0 0 1200 240'><path d='M0 232H1200V240H0z M62 240L76 42H94L108 240z M72 90h26v7H72z M68 140h34v7H68z M65 190h40v7H65z M78 42Q85 20 92 42z M135 240V212H148C150 130 270 130 272 212H285V240z M195 136h30v16h-30z M208 112h4v26h-4z M196 116h28v4h-28z M301 240V165h7v75z M333 240V165h7v75z M294 168h53v7h-53z M294 182h53v6h-53z M362 240V150h36v90z M362 150Q380 112 398 150z M398 240V182h12v-10h12v10h14v-10h12v10h14v-10h12v10h6V240z M462 240V140h56v100z M466 140Q490 102 514 140z M518 182h12v-10h12v10h14v-10h12v10h8V240h-58z M576 240V150h36v90z M576 150Q594 112 612 150z M624 240V212h8V90h10v122h24v-67h25C660 112 725 90 745 45C765 90 830 112 799 145h25v67h24V90h10v122h8v28z M628 90Q637 68 646 90z M844 90Q853 68 862 90z M890 240L916 90Q918 62 950 62Q982 62 984 90L1010 240z M947 44h6v20h-6z M1035 240V200h14v-25h16v-25h16v-25h14Q1100 85 1119 125h14v25h16v25h16v25h14v40z'/></svg>");
+  background: linear-gradient(to bottom, rgba(51, 48, 60, 0.22), var(--monument-wash) 70%);
+  -webkit-mask: var(--skyline) bottom center / auto 100% repeat-x;
+  mask: var(--skyline) bottom center / auto 100% repeat-x;
+}
