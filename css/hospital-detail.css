@@ -1,0 +1,134 @@
+.hospital-hero {
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.hospital-hero__info h2 {
+  margin: 0.45rem 0 0.5rem;
+  font-size: 1.55rem;
+  color: var(--navy);
+}
+
+.hospital-hero__addr {
+  margin: 0 0 0.35rem;
+  color: var(--ink-muted);
+}
+
+.hospital-hero__contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  background: var(--bg-subtle);
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  min-width: 240px;
+}
+
+.hospital-hero__contact-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-light);
+}
+
+.hospital-hero__phone-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.hospital-hero__phone {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.copy-btn {
+  padding: 0.3rem 0.65rem;
+  font-size: 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.copy-btn:hover {
+  background: var(--bg-canvas);
+}
+
+.hospital-hero__disha {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.doctors-section__head {
+  margin-bottom: 1rem;
+}
+
+.doctors-section__head h2 {
+  margin: 0 0 0.2rem;
+  font-size: 1.35rem;
+  color: var(--navy);
+}
+
+.doctors-section__head p {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 1rem;
+}
+
+.doctor-card {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.doctor-card__avatar {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--border-strong);
+  margin-bottom: 0.75rem;
+}
+
+.doctor-card__name {
+  margin: 0 0 0.25rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.doctor-card__position {
+  margin: 0 0 0.25rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.doctor-card__studies {
+  margin: 0 0 0.65rem;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.doctor-card__btn {
+  width: 100%;
+}

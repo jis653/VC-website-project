@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital Profile — Kerala Government Hospitals Portal</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/hospital-detail.css" />
+</head>
+<body>
+  <div id="govShellMount" data-section="Hospital Profile" data-fallback="hospitals.html"></div>
+
+  <main class="container">
+    <section class="card hospital-hero" id="hospitalHero"></section>
+
+    <section class="doctors-section">
+      <div class="doctors-section__head">
+        <h2>Available Doctors</h2>
+        <p>Select a specialist below to book your ₹5.00 OP appointment token.</p>
+      </div>
+      <div class="doctors-grid" id="doctorsGrid"></div>
+    </section>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/hospital-detail.js"></script>
+</body>
+</html>

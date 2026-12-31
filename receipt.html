@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OP Token Receipt — Kerala Government Hospitals Portal</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/receipt.css" />
+</head>
+<body>
+  <div id="govShellMount" data-section="OP Token Receipt" data-fallback="districts.html"></div>
+
+  <main class="container">
+    <article class="card receipt-sheet" id="receiptSheet"></article>
+
+    <div class="receipt-actions no-print">
+      <button type="button" class="btn btn-primary" id="printReceiptBtn">
+        <span data-icon="print"></span> Print / Save as PDF
+      </button>
+      <a href="districts.html" class="btn btn-secondary">Book Another Appointment</a>
+    </div>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/receipt.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+/* ==========================================================================
+   css/tokens.css — Shared Design Tokens (Colors, Spacing, Radii, Typography)
+   ========================================================================== */
+
+:root {
+  /* Clinical / Civic Palette (Pages 2–6) */
+  --bg-canvas: #F4F7FA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EBF1F6;
+  --primary: #0F4C5C;
+  --primary-hover: #0A3642;
+  --navy: #1D3557;
+  --border: #DCE5EE;
+  --border-strong: #BCCCDC;
+  --ink: #102A43;
+  --ink-muted: #486581;
+  --ink-light: #627D98;
+  --accent-teal: #1B7A8C;
+  --success: #166534;
+  --success-bg: #DCFCE7;
+  --danger: #B91C1C;
+  --danger-bg: #FEE2E2;
+  --warning: #92400E;
+  --warning-bg: #FEF3C7;
+
+  /* Typography */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-mono: "Consolas", "Courier New", monospace;
+
+  /* Radii & Shadows */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 3px rgba(16, 42, 67, 0.06), 0 1px 2px rgba(16, 42, 67, 0.04);
+  --shadow-md: 0 4px 12px rgba(16, 42, 67, 0.08);
+  --shadow-lg: 0 12px 28px rgba(16, 42, 67, 0.14);
+
+  /* Layout */
+  --container-max: 1140px;
+  --header-height: 64px;
+}
