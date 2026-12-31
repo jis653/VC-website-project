@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospitals — Kerala Government Hospitals Portal</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/hospitals.css" />
+</head>
+<body>
+  <div id="govShellMount" data-section="District Hospitals" data-fallback="districts.html"></div>
+
+  <main class="container">
+    <section class="hospitals-top">
+      <div>
+        <h2 id="districtHeading">Government Hospitals</h2>
+        <p id="districtSub">Showing verified public health facilities</p>
+      </div>
+      <div class="hospitals-filters">
+        <label for="searchInput" class="sr-only">Search by hospital name, city, or pincode</label>
+        <input type="search" id="searchInput" class="filter-input" placeholder="Search city, pincode, or hospital..." />
+        <label for="typeFilter" class="sr-only">Filter by facility type</label>
+        <select id="typeFilter" class="filter-select">
+          <option value="all">All Facility Types</option>
+          <option value="Medical College">Medical College</option>
+          <option value="General Hospital">General Hospital</option>
+          <option value="District Hospital">District Hospital</option>
+          <option value="Taluk HQ">Taluk HQ</option>
+          <option value="Specialty Hospital">Specialty Hospital</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="hospitals-grid" id="hospitalsGrid" aria-label="Hospitals List"></section>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/hospitals.js"></script>
+</body>
+</html>

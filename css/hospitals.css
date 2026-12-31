@@ -1,0 +1,100 @@
+.hospitals-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.hospitals-top h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+  color: var(--navy);
+}
+
+.hospitals-top p {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.hospitals-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.filter-input,
+.filter-select {
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+
+.filter-input {
+  min-width: 230px;
+}
+
+.hospitals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.hospital-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1.25rem;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.hospital-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+  text-decoration: none;
+}
+
+.hospital-card__name {
+  margin: 0.45rem 0 0.35rem;
+  font-size: 1.12rem;
+  color: var(--navy);
+}
+
+.hospital-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.4rem;
+}
+
+.hospital-card__addr {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-light);
+}
+
+.hospital-card__cta {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 2rem;
+  text-align: center;
+  color: var(--ink-muted);
+}
