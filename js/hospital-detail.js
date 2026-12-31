@@ -9,8 +9,19 @@
 
     const params = new URLSearchParams(window.location.search);
     const hospitalId = params.get("hospital");
-    const hospital =
-      data.hospitals.find((h) => h.id === hospitalId) || data.hospitals[0];
+    const hospital = data.hospitals.find((h) => h.id === hospitalId);
+
+    if (!hospital) {
+      heroEl.innerHTML = `
+        <div class="hospital-hero__info">
+          <h2>Hospital Not Found</h2>
+          <p class="hospital-hero__addr">The selected hospital could not be found.</p>
+          <a href="districts.html" class="btn btn-primary">Choose a District</a>
+        </div>
+      `;
+      doctorsEl.innerHTML = "";
+      return;
+    }
 
     const contactNumber = hospital.contact || data.dishaLandline;
 

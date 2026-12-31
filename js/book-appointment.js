@@ -25,10 +25,25 @@
     const hospitalId = params.get("hospital");
     const doctorId = params.get("doctor");
 
-    const hospital =
-      data.hospitals.find((h) => h.id === hospitalId) || data.hospitals[0];
-    const doctor =
-      hospital.doctors.find((d) => d.id === doctorId) || hospital.doctors[0];
+    const hospital = data.hospitals.find((h) => h.id === hospitalId);
+    const doctor = hospital
+      ? hospital.doctors.find((d) => d.id === doctorId)
+      : undefined;
+
+    if (!hospital || !doctor) {
+      strip.innerHTML = `
+        <div class="context-strip__item">
+          <span class="context-strip__label">Invalid Selection</span>
+          <strong>The selected hospital or doctor could not be found.</strong>
+        </div>
+      `;
+      form.innerHTML = `
+        <div class="booking-card__head">
+          <a href="districts.html" class="btn btn-primary">Choose a Hospital</a>
+        </div>
+      `;
+      return;
+    }
 
     strip.innerHTML = `
       <div class="context-strip__item">
@@ -44,6 +59,7 @@
     const visitDateInput = document.getElementById("visitDate");
     if (visitDateInput && !visitDateInput.value) {
       visitDateInput.value = new Date().toISOString().split("T")[0];
+      visitDateInput.min = visitDateInput.value;
     }
 
     form.addEventListener("submit", (e) => {
@@ -100,9 +116,9 @@
       }
 
       const phoneDigits = fields.contact.value.replace(/\D/g, "");
-      if (phoneDigits.length < 10) {
+      if (!/^[6-9]\d{9}$/.test(phoneDigits)) {
         fields.contact.classList.add("is-invalid");
-        errors.contact.textContent = "Enter a valid 10-digit contact number.";
+        errors.contact.textContent = "Enter a valid 10-digit Indian mobile number.";
         valid = false;
       }
 
